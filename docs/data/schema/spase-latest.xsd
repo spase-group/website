@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Automatically created based on the specification available at http://www.spase-group.org/model -->
-<!-- Version: 2.7.2 -->
-<!-- Generated: 2026-07-21 -->
+<!-- Version: 2.8.0 -->
+<!-- Generated: 2026-11-12 -->
 <xsd:schema
 	      targetNamespace="http://www.spase-group.org/data/schema"
 	      xmlns:xsd="http://www.w3.org/2001/XMLSchema"
@@ -11,7 +11,7 @@
 	      elementFormDefault="qualified"
 	      attributeFormDefault="unqualified"
 	      vc:minVersion="1.1"
-	      version="2.7.2"
+	      version="2.8.0"
 >
 
    <!-- Document root element -->
@@ -114,6 +114,7 @@
          <xsd:element name="RevisionHistory" type="spase:RevisionHistory" minOccurs="0" maxOccurs="1" />
          <xsd:element name="ExpirationDate" type="spase:ExpirationDate" minOccurs="0" maxOccurs="1" />
          <xsd:element name="Description" type="spase:Description" minOccurs="1" maxOccurs="1" />
+         <xsd:element name="PlainLanguageDescription" type="spase:PlainLanguageDescription" minOccurs="0" maxOccurs="1" />
          <xsd:element name="Acknowledgement" type="spase:Acknowledgement" minOccurs="0" maxOccurs="1" />
          <xsd:element name="PublicationInfo" type="spase:PublicationInfo" minOccurs="0" maxOccurs="1" />
          <xsd:element name="Funding" type="spase:Funding" minOccurs="0" maxOccurs="unbounded" />
@@ -327,6 +328,7 @@
             <xsd:element name="Wave" type="spase:Wave" />
             <xsd:element name="Mixed" type="spase:Mixed" />
             <xsd:element name="Support" type="spase:Support" />
+            <xsd:element name="Undefined" type="spase:Undefined" />
          </xsd:choice>
          <xsd:element name="SpatialCoverage" type="spase:SpatialCoverage" minOccurs="0" maxOccurs="unbounded" />
       </xsd:sequence>
@@ -577,6 +579,16 @@
       <xsd:sequence>
          <xsd:element name="Qualifier" type="spase:Qualifier" minOccurs="0" maxOccurs="unbounded" />
          <xsd:element name="SupportQuantity" type="spase:SupportQuantity" minOccurs="1" maxOccurs="1" />
+      </xsd:sequence>
+   </xsd:complexType>
+   <xsd:complexType name="Undefined">
+      <xsd:annotation>
+         <xsd:documentation xml:lang="en">
+         The parameter type is not provided.
+         </xsd:documentation>
+      </xsd:annotation>
+      <xsd:sequence>
+         <xsd:element name="UndefinedQuantity" type="spase:UndefinedQuantity" minOccurs="1" maxOccurs="1" />
       </xsd:sequence>
    </xsd:complexType>
    <xsd:complexType name="SpatialCoverage">
@@ -1403,7 +1415,7 @@
    <xsd:complexType name="DisplayOutput">
       <xsd:annotation>
          <xsd:documentation xml:lang="en">
-         A graphical representation of data wherein the underlying numeric values are not (readily) accessible for analysis. Examples are line plots and spectrograms. A Display Data resource is a type of &quot;data product&quot; which is a set of data that is uniformly processed and formatted, from one or more instruments, typically spanning the full duration of the observations of the relevant instrument(s). A data product may consist of a collection of granules of successive time spans, but may be a single high-level entity.
+         A graphical representation of data (i.e., equivalent to DisplayData) generated from a model run.
          </xsd:documentation>
       </xsd:annotation>
       <xsd:sequence>
@@ -1437,7 +1449,7 @@
    <xsd:complexType name="NumericalOutput">
       <xsd:annotation>
          <xsd:documentation xml:lang="en">
-         Data stored as numerical values in a specified format. A Numerical Data resource is a type of &quot;data product&quot; which is a set of data that is uniformly processed and formatted, from one or more instruments, typically spanning the full duration of the observations of the relevant instrument(s). A data product may consist of a collection of granules of successive time spans, but may be a single high-level entity.
+         Numerical data (i.e., NumericalData) generated from a model run.
          </xsd:documentation>
       </xsd:annotation>
       <xsd:sequence>
@@ -1530,6 +1542,7 @@
          <xsd:element name="Wave" type="spase:Wave" minOccurs="1" maxOccurs="1" />
          <xsd:element name="Mixed" type="spase:Mixed" minOccurs="1" maxOccurs="1" />
          <xsd:element name="Support" type="spase:Support" minOccurs="1" maxOccurs="1" />
+         <xsd:element name="Undefined" type="spase:Undefined" minOccurs="1" maxOccurs="1" />
       </xsd:sequence>
    </xsd:group>
    <xsd:group name="PropertyEntity">
@@ -2318,7 +2331,7 @@
    <xsd:simpleType name="PersonID">
       <xsd:annotation>
          <xsd:documentation xml:lang="en">
-         The identifier assigned to a Person description.
+         The identifier assigned to a Person description. This is a ResourceID that has the form &quot;spase://NamingAuthority/Person/FirstName.MiddleInitial.LastName.GenSuffix&quot;. MiddleInitial and LastName are both optional and may take on multiple values as needed. Furthermore, in the case of multiple identical PersonIDs, you may provide the full middle name instead of the initial for proper identification. GenSuffix is also optional and represents generational suffixes such as &quot;Jr&quot;, &quot;III&quot;, etc.
          </xsd:documentation>
       </xsd:annotation>
       <xsd:restriction base="spase:typeID" />
@@ -2335,6 +2348,14 @@
       <xsd:annotation>
          <xsd:documentation xml:lang="en">
          The symbols and numerals required to contact an individual by telephone. The string may contain punctuation marks such as dash &quot;-&quot; or dot &quot;.&quot; to separate fields within the string.
+         </xsd:documentation>
+      </xsd:annotation>
+      <xsd:restriction base="xsd:string" />
+   </xsd:simpleType>
+   <xsd:simpleType name="PlainLanguageDescription">
+      <xsd:annotation>
+         <xsd:documentation xml:lang="en">
+         A plain language description of the record item.
          </xsd:documentation>
       </xsd:annotation>
       <xsd:restriction base="xsd:string" />
@@ -2987,6 +3008,7 @@
          <xsd:enumeration value="2.7.0" />
          <xsd:enumeration value="2.7.1" />
          <xsd:enumeration value="2.7.2" />
+         <xsd:enumeration value="2.8.0" />
       </xsd:restriction>
    </xsd:simpleType>
 <!-- ==========================
@@ -3781,6 +3803,41 @@
       </xsd:restriction>
    </xsd:simpleType>
 <!-- ==========================
+     List: Corona
+
+     Identifiers for the outermost atmospheric region of the Sun or a star, characterized by ionization temperatures above 10^5 K. The solar corona starts at about 2100 km above the photosphere. There is no generally defined upper limit.
+     ========================== -->
+   <xsd:simpleType name="Corona">
+      <xsd:annotation>
+         <xsd:documentation xml:lang="en">
+         Identifiers for the outermost atmospheric region of the Sun or a star, characterized by ionization temperatures above 10^5 K. The solar corona starts at about 2100 km above the photosphere. There is no generally defined upper limit.
+         </xsd:documentation>
+      </xsd:annotation>
+      <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="InnerCorona">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  The region of the solar atmosphere immediately above the transition region, extending from the coronal base to approximately 1.5 solar radii from the center of the Sun, where the plasma is strongly organized by magnetic structures rooted at the Sun.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="MiddleCorona">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  The region of the solar corona extending approximately from 1.5 to 6 solar radii from the center of the Sun, where the magnetically structured inner corona transitions toward the expanding solar wind (reference: West et al. 2023 https://doi.org/10.1007/s11207-023-02170-1).
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="OuterCorona">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  The region of the solar corona extending outward from approximately 6 solar radii from the center of the Sun, where outward-flowing solar-wind plasma is the dominant large-scale regime and the corona gradually merges into the inner heliosphere.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
+      </xsd:restriction>
+   </xsd:simpleType>
+<!-- ==========================
      List: DirectionAngle
 
      Identifiers for the angle between a vector and a base axis.
@@ -4111,6 +4168,13 @@
                   <xsd:annotation>
                      <xsd:documentation xml:lang="en">
                      A region centered on the equator and limited in latitude by approximately 23 deg north and south of the equator.
+                     </xsd:documentation>
+                  </xsd:annotation>
+               </xsd:enumeration>
+               <xsd:enumeration value="NearSurface.Exosphere">
+                  <xsd:annotation>
+                     <xsd:documentation xml:lang="en">
+                     The region of the upper atmosphere where, for the low number of collisions between constituents, the neutral gas can no longer be described as a fluid,  but rather as separate populations of atoms or molecules that are either on ballistic trajectories, in orbit around the planet, or escaping.
                      </xsd:documentation>
                   </xsd:annotation>
                </xsd:enumeration>
@@ -5706,7 +5770,7 @@
             <xsd:enumeration value="NotProvided">
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
-                  Used when a value for this enumeration was not provided.
+                  The categorization or kind is not known or not provided.
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
@@ -6113,6 +6177,13 @@
                      <xsd:annotation>
                         <xsd:documentation xml:lang="en">
                         A region centered on the equator and limited in latitude by approximately 23 deg north and south of the equator.
+                        </xsd:documentation>
+                     </xsd:annotation>
+                  </xsd:enumeration>
+                  <xsd:enumeration value="Earth.NearSurface.Exosphere">
+                     <xsd:annotation>
+                        <xsd:documentation xml:lang="en">
+                        The region of the upper atmosphere where, for the low number of collisions between constituents, the neutral gas can no longer be described as a fluid,  but rather as separate populations of atoms or molecules that are either on ballistic trajectories, in orbit around the planet, or escaping.
                         </xsd:documentation>
                      </xsd:annotation>
                   </xsd:enumeration>
@@ -6830,6 +6901,27 @@
                      </xsd:documentation>
                   </xsd:annotation>
                </xsd:enumeration>
+                  <xsd:enumeration value="Sun.Corona.InnerCorona">
+                     <xsd:annotation>
+                        <xsd:documentation xml:lang="en">
+                        The region of the solar atmosphere immediately above the transition region, extending from the coronal base to approximately 1.5 solar radii from the center of the Sun, where the plasma is strongly organized by magnetic structures rooted at the Sun.
+                        </xsd:documentation>
+                     </xsd:annotation>
+                  </xsd:enumeration>
+                  <xsd:enumeration value="Sun.Corona.MiddleCorona">
+                     <xsd:annotation>
+                        <xsd:documentation xml:lang="en">
+                        The region of the solar corona extending approximately from 1.5 to 6 solar radii from the center of the Sun, where the magnetically structured inner corona transitions toward the expanding solar wind (reference: West et al. 2023 https://doi.org/10.1007/s11207-023-02170-1).
+                        </xsd:documentation>
+                     </xsd:annotation>
+                  </xsd:enumeration>
+                  <xsd:enumeration value="Sun.Corona.OuterCorona">
+                     <xsd:annotation>
+                        <xsd:documentation xml:lang="en">
+                        The region of the solar corona extending outward from approximately 6 solar radii from the center of the Sun, where outward-flowing solar-wind plasma is the dominant large-scale regime and the corona gradually merges into the inner heliosphere.
+                        </xsd:documentation>
+                     </xsd:annotation>
+                  </xsd:enumeration>
                <xsd:enumeration value="Sun.Interior">
                   <xsd:annotation>
                      <xsd:documentation xml:lang="en">
@@ -7212,6 +7304,13 @@
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
                   A region centered on the equator and limited in latitude by approximately 23 deg north and south of the equator.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Exosphere">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  The region of the upper atmosphere where, for the low number of collisions between constituents, the neutral gas can no longer be described as a fluid,  but rather as separate populations of atoms or molecules that are either on ballistic trajectories, in orbit around the planet, or escaping.
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
@@ -8338,7 +8437,7 @@
             <xsd:enumeration value="NotProvided">
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
-                  Used when a value for this enumeration was not provided.
+                  The categorization or kind is not known or not provided.
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
@@ -9357,10 +9456,31 @@
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
+            <xsd:enumeration value="CoronalBrightPoint">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  A localized, small-scale loop system in the low solar corona that exhibits enhanced emission in extreme-ultraviolet or X-ray observations and is generally associated with compact magnetic flux concentrations of opposite polarity. This term includes features commonly referred to as EUV bright points and X-ray bright points.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="CoronalDimming">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  A transient decrease in extreme-ultraviolet or soft X-ray emission from a region of the solar corona, generally associated with plasma expansion or depletion during a solar eruption.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
             <xsd:enumeration value="CoronalHole">
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
                   An extended region of the corona, exceptionally low in density and associated with unipolar photospheric regions. A coronal hole can be an open magnetic field in the corona and (perhaps) inner heliosphere which has a faster than average solar wind outflow velocity. A region of lower than quiet coronal ion densities and electron densities in the corona or a coronal region with lower peak electron temperature than that found under quiet coronal conditions.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="CoronalJet">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  A transient, collimated outflow of plasma in the solar corona, generally guided by the magnetic field and originating from localized energy release.
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
@@ -9374,7 +9494,14 @@
             <xsd:enumeration value="EITWave">
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
-                  A wave in the corona of the Sun that generates shock waves in the solar chromosphere (Moreton Waves). EIT Waves are produced by large solar flare and expand outward at about 1,000 km/s. It usually appears as a slowly moving diffuse arc of brightening in H-alpha, and may travel for several hundred thousand km.
+                  A legacy term for an EUVWave, originally named for observations made with the Extreme-ultraviolet Imaging Telescope, EIT, on the Solar and Heliospheric Observatory, SOHO. Use EUVWave for newly created resource descriptions.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="EUVWave">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  A large-scale propagating disturbance observed in extreme-ultraviolet emission in the solar corona, typically expanding outward from the source region of a solar eruption.
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
@@ -9420,6 +9547,13 @@
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
+            <xsd:enumeration value="MagneticFluxEmergence">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  The appearance and increase of magnetic flux at the solar photosphere as magnetic field rises from below the visible solar surface into the solar atmosphere.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
             <xsd:enumeration value="MagnetopauseCrossing">
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
@@ -9444,7 +9578,14 @@
             <xsd:enumeration value="SolarFilament">
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
-                  A structure of cool, dense plasma that appears as a dark line when seen against the bright surface of the Sun. It is suspended above the surface by the magnetic field.
+                  A structure of cool, dense plasma suspended above the solar surface by the magnetic field that appears as a dark line when observed against the bright solar disk. The same type of structure is generally called a SolarProminence when observed above the solar limb.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="SolarFilamentEruption">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  An event in which a SolarFilament rises, expands, destabilizes, or is expelled from its pre-eruptive configuration when observed against the solar disk. The same type of event is generally called a SolarProminenceEruption when observed above the solar limb. The eruption may be partial or complete, confined, or associated with a coronal mass ejection.
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
@@ -9458,7 +9599,14 @@
             <xsd:enumeration value="SolarProminence">
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
-                  A bright looping structure of cool, dense plasma suspended above the surface by the magnetic field.
+                  A structure of cool, dense plasma suspended above the solar surface by the magnetic field that appears bright when observed above the solar limb. The same type of structure is generally called a SolarFilament when observed against the bright solar disk.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="SolarProminenceEruption">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  An event in which a SolarProminence rises, expands, destabilizes, or is expelled from its pre-eruptive configuration when observed above the solar limb. The same type of event is generally called a SolarFilamentEruption when observed against the solar disk. The eruption may be partial or complete, confined, or associated with a coronal mass ejection.
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
@@ -10365,6 +10513,13 @@
                         </xsd:documentation>
                      </xsd:annotation>
                   </xsd:enumeration>
+                  <xsd:enumeration value="Earth.NearSurface.Exosphere">
+                     <xsd:annotation>
+                        <xsd:documentation xml:lang="en">
+                        The region of the upper atmosphere where, for the low number of collisions between constituents, the neutral gas can no longer be described as a fluid,  but rather as separate populations of atoms or molecules that are either on ballistic trajectories, in orbit around the planet, or escaping.
+                        </xsd:documentation>
+                     </xsd:annotation>
+                  </xsd:enumeration>
                   <xsd:enumeration value="Earth.NearSurface.Ionosphere">
                      <xsd:annotation>
                         <xsd:documentation xml:lang="en">
@@ -11030,6 +11185,27 @@
                      </xsd:documentation>
                   </xsd:annotation>
                </xsd:enumeration>
+                  <xsd:enumeration value="Sun.Corona.InnerCorona">
+                     <xsd:annotation>
+                        <xsd:documentation xml:lang="en">
+                        The region of the solar atmosphere immediately above the transition region, extending from the coronal base to approximately 1.5 solar radii from the center of the Sun, where the plasma is strongly organized by magnetic structures rooted at the Sun.
+                        </xsd:documentation>
+                     </xsd:annotation>
+                  </xsd:enumeration>
+                  <xsd:enumeration value="Sun.Corona.MiddleCorona">
+                     <xsd:annotation>
+                        <xsd:documentation xml:lang="en">
+                        The region of the solar corona extending approximately from 1.5 to 6 solar radii from the center of the Sun, where the magnetically structured inner corona transitions toward the expanding solar wind (reference: West et al. 2023 https://doi.org/10.1007/s11207-023-02170-1).
+                        </xsd:documentation>
+                     </xsd:annotation>
+                  </xsd:enumeration>
+                  <xsd:enumeration value="Sun.Corona.OuterCorona">
+                     <xsd:annotation>
+                        <xsd:documentation xml:lang="en">
+                        The region of the solar corona extending outward from approximately 6 solar radii from the center of the Sun, where outward-flowing solar-wind plasma is the dominant large-scale regime and the corona gradually merges into the inner heliosphere.
+                        </xsd:documentation>
+                     </xsd:annotation>
+                  </xsd:enumeration>
                <xsd:enumeration value="Sun.Interior">
                   <xsd:annotation>
                      <xsd:documentation xml:lang="en">
@@ -11313,7 +11489,7 @@
             <xsd:enumeration value="DisplayOutput">
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
-                  A graphical representation of data wherein the underlying numeric values are not (readily) accessible for analysis. Examples are line plots and spectrograms. A Display Data resource is a type of &quot;data product&quot; which is a set of data that is uniformly processed and formatted, from one or more instruments, typically spanning the full duration of the observations of the relevant instrument(s). A data product may consist of a collection of granules of successive time spans, but may be a single high-level entity.
+                  A graphical representation of data (i.e., equivalent to DisplayData) generated from a model run.
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
@@ -11362,7 +11538,7 @@
             <xsd:enumeration value="NumericalOutput">
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
-                  Data stored as numerical values in a specified format. A Numerical Data resource is a type of &quot;data product&quot; which is a set of data that is uniformly processed and formatted, from one or more instruments, typically spanning the full duration of the observations of the relevant instrument(s). A data product may consist of a collection of granules of successive time spans, but may be a single high-level entity.
+                  Numerical data (i.e., NumericalData) generated from a model run.
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
@@ -12836,6 +13012,27 @@
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
+               <xsd:enumeration value="Corona.InnerCorona">
+                  <xsd:annotation>
+                     <xsd:documentation xml:lang="en">
+                     The region of the solar atmosphere immediately above the transition region, extending from the coronal base to approximately 1.5 solar radii from the center of the Sun, where the plasma is strongly organized by magnetic structures rooted at the Sun.
+                     </xsd:documentation>
+                  </xsd:annotation>
+               </xsd:enumeration>
+               <xsd:enumeration value="Corona.MiddleCorona">
+                  <xsd:annotation>
+                     <xsd:documentation xml:lang="en">
+                     The region of the solar corona extending approximately from 1.5 to 6 solar radii from the center of the Sun, where the magnetically structured inner corona transitions toward the expanding solar wind (reference: West et al. 2023 https://doi.org/10.1007/s11207-023-02170-1).
+                     </xsd:documentation>
+                  </xsd:annotation>
+               </xsd:enumeration>
+               <xsd:enumeration value="Corona.OuterCorona">
+                  <xsd:annotation>
+                     <xsd:documentation xml:lang="en">
+                     The region of the solar corona extending outward from approximately 6 solar radii from the center of the Sun, where outward-flowing solar-wind plasma is the dominant large-scale regime and the corona gradually merges into the inner heliosphere.
+                     </xsd:documentation>
+                  </xsd:annotation>
+               </xsd:enumeration>
             <xsd:enumeration value="Interior">
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
@@ -13050,6 +13247,27 @@
                <xsd:annotation>
                   <xsd:documentation xml:lang="en">
                   Text in multi-byte Unicode format.
+                  </xsd:documentation>
+               </xsd:annotation>
+            </xsd:enumeration>
+      </xsd:restriction>
+   </xsd:simpleType>
+<!-- ==========================
+     List: UndefinedQuantity
+
+     Identifiers for the kind of undefined parameter.
+     ========================== -->
+   <xsd:simpleType name="UndefinedQuantity">
+      <xsd:annotation>
+         <xsd:documentation xml:lang="en">
+         Identifiers for the kind of undefined parameter.
+         </xsd:documentation>
+      </xsd:annotation>
+      <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="NotProvided">
+               <xsd:annotation>
+                  <xsd:documentation xml:lang="en">
+                  The categorization or kind is not known or not provided.
                   </xsd:documentation>
                </xsd:annotation>
             </xsd:enumeration>
