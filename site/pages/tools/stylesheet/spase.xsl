@@ -616,7 +616,7 @@ a.xml-logo:hover {
       </xsl:for-each>
     </td>
     <td>
-      <a target="_blank" href="exampleLink/{substring-after(sp:PersonID, 'spase://')}">
+      <a target="_blank" href="https://spase-metadata.org/{substring-after(sp:PersonID, 'spase://')}">
         <xsl:value-of select="sp:PersonID"/>
       </a>
     </td>
